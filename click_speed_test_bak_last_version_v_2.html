@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click Speed Test | CPS Test Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f8f4ff 0%, #ffffff 100%);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(128, 64, 192, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            gap: 4rem;
+        }
+
+        .nav-center {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #8040c0;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            color: #7C3AED;
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #8040c0, #a060e0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #8040c0;
+        }
+
+        .share-btn {
+            background: linear-gradient(135deg, #8040c0, #a060e0);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: transform 0.3s ease;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            text-align: center;
+        }
+
+        .hero h1 .click-text {
+            color: #8B5CF6;
+            font-size: 4rem;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .hero h1 .click-text::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #C4B5FD, #A78BFA, #8B5CF6);
+            border-radius: 2px;
+        }
+
+        .hero h1 .speed-test-text {
+            color: #1F2937;
+            font-size: 4rem;
+            font-weight: 700;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+            width: 200px;
+            height: 56px;
+            min-width: 200px;
+            min-height: 56px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #8B5CF6;
+            border: 1px solid #8B5CF6;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 200px;
+            height: 56px;
+            min-width: 200px;
+            min-height: 56px;
+        }
+
+        .btn-secondary:hover {
+            background: #8040c0;
+            color: white;
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 6rem;
+            padding: 4rem 2rem 0;
+        }
+
+        .stat-card {
+            background: #F9FAFB;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #1F2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #6B7280;
+            font-size: 1.1rem;
+        }
+
+        /* Why Test Section */
+        .section {
+            padding: 8rem 2rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            scroll-margin-top: 6rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .why-test {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(128, 64, 192, 0.1);
+        }
+
+        .why-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .why-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .why-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #8040c0, #a060e0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .why-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .why-card p {
+            color: #666;
+        }
+
+        /* How it Works Section */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(128, 64, 192, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #8040c0, #a060e0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .step h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .step p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(128, 64, 192, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #8040c0, #a060e0);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .feature h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .feature p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #8040c0, #a060e0);
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+            margin: 6rem 2rem;
+            border-radius: 20px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta h2 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+
+        .cta .btn-primary {
+            background: white;
+            color: #8040c0;
+        }
+
+        .cta .btn-primary:hover {
+            background: #f8f4ff;
+        }
+
+        /* Testimonials Section */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(128, 64, 192, 0.1);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .testimonial:hover {
+            transform: translateY(-5px);
+        }
+
+        .testimonial::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            font-size: 3rem;
+            color: #8040c0;
+            font-weight: bold;
+        }
+
+        .testimonial p {
+            margin-bottom: 1rem;
+            font-style: italic;
+            color: #666;
+            padding-left: 2rem;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .testimonial-title {
+            color: #8040c0;
+            font-size: 0.9rem;
+        }
+
+        /* FAQ Section */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .faq-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(128, 64, 192, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .faq-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #8040c0, #a060e0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .faq-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .faq-item p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a202c;
+            color: white;
+            padding: 4rem 2rem 2rem;
+            margin-top: 6rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+        .footer-brand .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #8040c0, #a060e0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .footer-brand .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom .copyright {
+            flex: 1;
+        }
+
+        .footer-bottom .legal-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-bottom .legal-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom .legal-links a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .social-icon:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+
+
+        /* Petal Animation */
+        .petal {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            z-index: 3000;
+            pointer-events: none;
+        }
+
+        .petal-fall {
+            animation: petal-fall 4s linear forwards;
+        }
+
+        @keyframes petal-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .petal-float {
+            animation: petal-float 6s ease-in-out infinite;
+        }
+
+        @keyframes petal-float {
+            0%, 100% {
+                transform: translateX(0) rotate(0deg);
+            }
+            25% {
+                transform: translateX(20px) rotate(90deg);
+            }
+            50% {
+                transform: translateX(-10px) rotate(180deg);
+            }
+            75% {
+                transform: translateX(15px) rotate(270deg);
+            }
+        }
+
+        /* Hero button animation effects */
+        .hero .btn-primary {
+            transition: all 0.3s ease;
+        }
+
+        .hero .btn-primary.highlight {
+            transform: scale(1.05) !important;
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4) !important;
+            animation: buttonPulse 6s ease-in-out;
+        }
+
+        .hero .btn-primary.highlight span {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57, #ff9ff3, #54a0ff, #ff6b9d, #c44569, #f8b500);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbowText 6s ease-in-out;
+            font-weight: 700;
+            transition: all 0.5s ease;
+        }
+
+        @keyframes rainbowText {
+            0% { 
+                background-position: 0% 50%; 
+                transform: scale(1);
+                -webkit-text-fill-color: transparent;
+            }
+            15% { 
+                background-position: 15% 30%; 
+                transform: scale(1.05);
+                -webkit-text-fill-color: transparent;
+            }
+            30% { 
+                background-position: 30% 50%; 
+                transform: scale(1.1);
+                -webkit-text-fill-color: transparent;
+            }
+            45% { 
+                background-position: 45% 70%; 
+                transform: scale(1.15);
+                -webkit-text-fill-color: transparent;
+            }
+            60% { 
+                background-position: 60% 50%; 
+                transform: scale(1.2);
+                -webkit-text-fill-color: transparent;
+            }
+            75% { 
+                background-position: 45% 30%; 
+                transform: scale(1.15);
+                -webkit-text-fill-color: transparent;
+            }
+            90% { 
+                background-position: 15% 50%; 
+                transform: scale(1.05);
+                -webkit-text-fill-color: transparent;
+            }
+            100% { 
+                background-position: 0% 50%; 
+                transform: scale(1);
+                -webkit-text-fill-color: white;
+            }
+        }
+
+        @keyframes buttonPulse {
+            0% { 
+                transform: scale(1.05);
+                box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+            }
+            25% { 
+                transform: scale(1.08);
+                box-shadow: 0 12px 30px rgba(139, 92, 246, 0.5);
+            }
+            50% { 
+                transform: scale(1.1);
+                box-shadow: 0 15px 35px rgba(139, 92, 246, 0.6);
+            }
+            75% { 
+                transform: scale(1.08);
+                box-shadow: 0 12px 30px rgba(139, 92, 246, 0.5);
+            }
+            100% { 
+                transform: scale(1.05);
+                box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+            }
+        }
+
+        /* Test Container Styles */
+        .test-container {
+            margin: 3rem 0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Test Active State - Red background like original */
+        .test-area {
+            background: #8B5CF6;
+            border-radius: 12px;
+            padding: 4rem 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+            user-select: none;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 3rem auto;
+            max-width: 600px;
+        }
+
+        .test-area:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(139, 92, 246, 0.4);
+        }
+
+        .test-area:active {
+            transform: scale(0.98);
+        }
+
+        .test-instruction {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .test-stats {
+            display: flex;
+            gap: 4rem;
+            color: white;
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+
+        .test-stats span {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Test Complete Styles - Match original design */
+        .test-result {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-banner {
+            background: #8B5CF6;
+            color: white;
+            padding: 2rem 3rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .result-banner:hover {
+            background: #7C3AED;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        .result-icon {
+            font-size: 2.5rem;
+        }
+
+        .result-subtitle {
+            color: #6B7280;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .result-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .result-card {
+            background: white;
+            border: 1px solid #E5E7EB;
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-card:hover {
+            border-color: #8B5CF6;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.2);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: #F3F4F6;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #6B7280;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1F2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-subtitle {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1F2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-description {
+            font-size: 0.9rem;
+            color: #6B7280;
+        }
+
+        .test-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .btn-share {
+            background: #8B5CF6;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-share:hover {
+            background: #7C3AED;
+            transform: translateY(-2px);
+        }
+
+        .btn-try-again {
+            background: white;
+            color: #1F2937;
+            border: 1px solid #D1D5DB;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-try-again:hover {
+            background: #8040c0;
+            color: white;
+        }
+
+        .encouragement-text {
+            color: #999;
+            font-size: 0.8rem;
+            font-style: italic;
+        }
+
+        /* Hide hero buttons when test is active or complete */
+        .test-active ~ .hero-buttons {
+            display: none;
+        }
+
+        .test-complete ~ .hero-buttons {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                gap: 2rem;
+            }
+
+            .nav-center {
+                gap: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero h1 .click-text {
+                font-size: 3rem;
+            }
+
+            .hero h1 .speed-test-text {
+                font-size: 3rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .why-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .footer-bottom .legal-links {
+                justify-content: center;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-brand {
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="nav-center">
+                <div class="logo" onclick="goToHomepage()" style="cursor: pointer;">
+                    <div class="logo-icon">C</div>
+                    <span>ClickTest</span>
+                </div>
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How it works</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <button class="share-btn">Share</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1><span class="click-text">Click Speed</span> <span class="speed-test-text">Test</span></h1>
+        <p class="subtitle">CPS Test Online. Challenge yourself to measure Clicks Per Second.<br>See how many clicks you can achieve in 5 seconds.</p>
+        
+        <!-- Test Area - Only show when test is active or complete -->
+        <div class="test-container" id="testContainer" style="display: none;">
+            <!-- Active State - Purple test box -->
+            <div class="test-active" id="testActive" style="display: none;">
+                <div class="test-area" onclick="handleClick()">
+                    <div class="test-instruction">Click Me!</div>
+                    <div class="test-stats">
+                        <span id="activeClicks">0 clicks</span>
+                        <span id="activeTimer">5.00s</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Complete State - Result page -->
+            <div class="test-complete" id="testComplete" style="display: none;">
+                <div class="result-banner" onclick="goToHomepage()" style="cursor: pointer;">
+                    <span class="result-icon">!</span>
+                    <span class="result-title" id="resultTitle">Good Clicker!</span>
+                </div>
+                <div class="result-subtitle" id="resultSubtitle">Not bad! Keep practicing to improve further!</div>
+                
+                <div class="result-cards">
+                    <div class="result-card">
+                        <div class="card-title">Click Speed</div>
+                        <div class="card-value" id="cpsDisplay">0.00 CPS</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="card-title">Total Clicks</div>
+                        <div class="card-value" id="totalClicks">0</div>
+                    </div>
+                </div>
+                
+                <div class="test-actions">
+                    <button class="btn-share" onclick="shareResult()">Share</button>
+                    <button class="btn-try-again" onclick="resetTest()">Try Again</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-buttons" id="heroButtons">
+            <button class="btn-primary" onclick="startTest()"><span>Start Test Now</span></button>
+            <a href="#how-it-works" class="btn-secondary">How it works ▶</a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-number">11.8</div>
+            <div class="stat-label">World Record CPS</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">5.5</div>
+            <div class="stat-label">Average CPS</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">7M+</div>
+            <div class="stat-label">Tests Completed</div>
+        </div>
+    </section>
+
+    <!-- Why Test Section -->
+    <section class="section">
+        <div class="section-title">
+            <h2>Why Test Your Click Speed?</h2>
+        </div>
+        <div class="why-test">
+            <div class="why-cards">
+                <div class="why-card">
+                    <div class="why-icon">⚡</div>
+                    <h3>Gaming Performance</h3>
+                    <p>Fast clicking is crucial for many games. Know your limits and improve your gaming skills!</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🌍</div>
+                    <h3>Compare Globally</h3>
+                    <p>Challenge yourself against millions of players worldwide and see where you stand!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works Section -->
+    <section class="section" id="how-it-works">
+        <div class="section-title">
+            <div class="section-subtitle">How Our Click Speed Test Works</div>
+            <h2>Master the Click Speed Test in 4 Steps</h2>
+            <p>Our click speed test is designed for quick and accurate measurements. Follow these simple steps to measure your clicking speed and see how you rank globally.</p>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Start the Click Speed Test</h3>
+                <p>Begin your test by clicking the 'Start' button. The timer starts immediately.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Click Rapidly</h3>
+                <p>During the click speed test, click rapidly on the designated area. Each click is precisely counted and timed.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>5-Second Timer</h3>
+                <p>The test lasts exactly 5 seconds. Continue clicking until the timer reaches zero.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>View Results</h3>
+                <p>After completing your click speed test, view your CPS (Clicks Per Second) and compare your ranking with players worldwide.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="section-title">
+            <div class="section-subtitle">Advanced Click Speed Testing</div>
+            <h2>The Ultimate Click Speed Test Experience</h2>
+            <p>Our click speed test platform provides professional-grade accuracy with a user-friendly interface. Whether you're a casual gamer looking to improve or an esports professional seeking precise measurements, we've got you covered.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-icon">⏱️</div>
+                <h3>Precise Measurement</h3>
+                <p>Our click speed test uses a high-precision timer accurate to 0.01 seconds, ensuring maximum accuracy in your results.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📊</div>
+                <h3>Real-time Feedback</h3>
+                <p>See your click count and remaining time update in real-time during your click speed test.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🏆</div>
+                <h3>Global Rankings</h3>
+                <p>Compare your results with players worldwide and see your percentile ranking in our global leaderboard.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎮</div>
+                <h3>Gaming Insights</h3>
+                <p>Get detailed insights about your clicking capabilities for different gaming scenarios, from MOBAs to FPS games.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📱</div>
+                <h3>Cross-device Testing</h3>
+                <p>Take the click speed test on any device - desktop, tablet, or mobile. Your results are always accurate.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📈</div>
+                <h3>Instant Results</h3>
+                <p>Get comprehensive statistics and visualizations of your click speed test performance immediately.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>Ready to test your click speed?</h2>
+        <p>Take the click test now at clicktest.me and discover your true clicking potential. Our click speed test is free, accurate, and takes only 5 seconds!</p>
+        <button class="btn-primary" onclick="scrollToHero()">Start Click Test Now</button>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section" id="testimonials">
+        <div class="section-title">
+            <div class="section-subtitle">TESTIMONIALS</div>
+            <h2>Trusted by Gamers Worldwide</h2>
+            <p>Join thousands of competitive gamers who use our click test to enhance their gaming performance.</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial">
+                <p>The most accurate click speed test I've found. I use clicktest.me daily to improve my gaming performance.</p>
+                <div class="testimonial-author">Sarah Chen</div>
+                <div class="testimonial-title">Professional Gamer</div>
+            </div>
+            <div class="testimonial">
+                <p>As a gaming coach, I recommend this click test to all my students. The click speed test at clicktest.me is simply the best tool for measuring progress.</p>
+                <div class="testimonial-author">Marcus Rodriguez</div>
+                <div class="testimonial-title">Esports Coach</div>
+            </div>
+            <div class="testimonial">
+                <p>Finally found a reliable click test that works perfectly on mobile. The click speed measurements are incredibly precise.</p>
+                <div class="testimonial-author">Emma Watson</div>
+                <div class="testimonial-title">Mobile Gaming Enthusiast</div>
+            </div>
+            <div class="testimonial">
+                <p>I love how the click test gives instant feedback. It's helped me improve my clicking speed significantly for competitive gaming.</p>
+                <div class="testimonial-author">David Kim</div>
+                <div class="testimonial-title">Amateur Esports Player</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+        <div class="section-title">
+            <div class="section-subtitle">FAQ</div>
+            <h2>Common Questions About Click Testing</h2>
+            <p>Everything you need to know about our click speed test and how to improve your performance.</p>
+        </div>
+        <div class="faq-grid">
+            <div class="faq-item">
+                <div class="faq-icon">?</div>
+                <h3>How accurate is the click speed test?</h3>
+                <p>Our click test uses high-precision timing mechanisms to measure your clicks with millisecond accuracy, optimized for all modern browsers and devices.</p>
+            </div>
+            <div class="faq-item">
+                <div class="faq-icon">?</div>
+                <h3>What is a good click speed?</h3>
+                <p>The average click speed is around 5.5 CPS. Professional gamers often achieve 8-10 CPS, while top performers can reach 12+ CPS.</p>
+            </div>
+            <div class="faq-item">
+                <div class="faq-icon">?</div>
+                <h3>How can I improve my clicking speed?</h3>
+                <p>Regular practice, proper mouse settings, good posture, and finger exercises can help improve your clicking speed. Take short breaks between tests.</p>
+            </div>
+            <div class="faq-item">
+                <div class="faq-icon">?</div>
+                <h3>Does the device affect results?</h3>
+                <p>While different devices may have slight variations, our click test is designed to provide consistent measurements. Gaming mice are recommended.</p>
+            </div>
+            <div class="faq-item">
+                <div class="faq-icon">?</div>
+                <h3>How often should I practice?</h3>
+                <p>For optimal improvement, we recommend daily practice sessions of 10-15 minutes. Track your progress to identify patterns and improvements.</p>
+            </div>
+            <div class="faq-item">
+                <div class="faq-icon">?</div>
+                <h3>Can I compare my results?</h3>
+                <p>Yes! Our platform allows you to compare your click speed with global statistics and see your percentile ranking among other users.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-icon">C</div>
+                    <span class="logo-text">ClickSpeedTest</span>
+                </div>
+                <p>The world's most advanced click speed testing platform, trusted by professional gamers and esports organizations worldwide.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">X</a>
+                    <a href="#" class="social-icon">G</a>
+                    <a href="#" class="social-icon">D</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Navigation</h3>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How it Works</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API Reference</a></li>
+                    <li><a href="#">Gaming Guides</a></li>
+                    <li><a href="#">Research Papers</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li>San Francisco Office</li>
+                    <li>support@clicktest.me</li>
+                    <li>+1 (555) 123-4567</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="copyright">
+                © 2024 ClickTest.me. All rights reserved. Developed in San Francisco, CA.
+            </div>
+            <div class="legal-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookies</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // Test variables
+        let clickCount = 0;
+        let timeLeft = 5;
+        let testActive = false;
+        let timerInterval;
+
+        function startTest() {
+            // Reset variables
+            clickCount = 0;
+            timeLeft = 5;
+            testActive = false;
+            
+            // Show test container and active state
+            document.getElementById('testContainer').style.display = 'block';
+            document.getElementById('testActive').style.display = 'block';
+            document.getElementById('testComplete').style.display = 'none';
+            
+            // Reset UI
+            document.getElementById('activeClicks').textContent = '0 clicks';
+            document.getElementById('activeTimer').textContent = '5.00s';
+            
+            // Start countdown
+            setTimeout(() => {
+                testActive = true;
+                startTimer();
+            }, 1000);
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft -= 0.01;
+                document.getElementById('activeTimer').textContent = timeLeft.toFixed(2) + 's';
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    endTest();
+                }
+            }, 10);
+        }
+
+        function handleClick() {
+            if (!testActive) return;
+            
+            clickCount++;
+            document.getElementById('activeClicks').textContent = clickCount + ' clicks';
+            
+            // Add click animation
+            const testArea = document.querySelector('.test-area.active');
+            testArea.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                testArea.style.transform = 'scale(1)';
+            }, 100);
+        }
+
+        function endTest() {
+            testActive = false;
+            const cps = (clickCount / 5).toFixed(2);
+            
+            // Hide active state, show complete state
+            document.getElementById('testActive').style.display = 'none';
+            document.getElementById('testComplete').style.display = 'block';
+            
+            // Update result values
+            document.getElementById('cpsDisplay').textContent = cps + ' CPS';
+            document.getElementById('finalCps').textContent = cps + ' CPS';
+            document.getElementById('totalClicks').textContent = clickCount;
+            
+            // Create confetti effect
+            createConfetti();
+        }
+
+        function resetTest() {
+            // Reset variables
+            clickCount = 0;
+            timeLeft = 5;
+            testActive = false;
+            
+            // Hide test container and show hero buttons
+            document.getElementById('testContainer').style.display = 'none';
+            document.getElementById('heroButtons').style.display = 'flex';
+            
+            // Clear any existing timer
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+        }
+
+        function shareResult() {
+            const cps = document.getElementById('cpsDisplay').textContent;
+            const clicks = document.getElementById('totalClicks').textContent;
+            const text = `I just scored ${cps} (${clicks}) on the Click Speed Test! Can you beat my score?`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Click Speed Test Result',
+                    text: text,
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('Result copied to clipboard!');
+                });
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#ff9ff3', '#54a0ff', '#ff6b9d', '#c44569', '#f8b500', '#ff4757', '#2ed573', '#ffa502', '#ff6348', '#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57'];
+            
+            // Create gentle petal fall effect
+            createPetalFall(colors);
+            
+            // Add some floating petals for extra beauty
+            setTimeout(() => createFloatingPetals(colors), 1000);
+            setTimeout(() => createFloatingPetals(colors), 2000);
+            setTimeout(() => createFloatingPetals(colors), 3000);
+        }
+
+        function createPetalFall(colors) {
+            // Create multiple waves of petals falling from top
+            for (let wave = 0; wave < 5; wave++) {
+                setTimeout(() => {
+                    for (let i = 0; i < 15; i++) {
+                        setTimeout(() => {
+                            const petal = document.createElement('div');
+                            petal.className = 'petal petal-fall';
+                            
+                            // Random position across the top
+                            petal.style.left = Math.random() * 100 + '%';
+                            petal.style.top = '-10px';
+                            
+                            // Random color
+                            petal.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                            
+                            // Random size variation
+                            const size = Math.random() * 4 + 4; // 4-8px
+                            petal.style.width = size + 'px';
+                            petal.style.height = size + 'px';
+                            
+                            // Random shape
+                            const shapes = ['circle', 'square', 'diamond'];
+                            const shape = shapes[Math.floor(Math.random() * shapes.length)];
+                            
+                            if (shape === 'circle') {
+                                petal.style.borderRadius = '50%';
+                            } else if (shape === 'diamond') {
+                                petal.style.transform = 'rotate(45deg)';
+                            }
+                            
+                            // Random animation duration
+                            const duration = Math.random() * 2 + 3; // 3-5 seconds
+                            petal.style.animationDuration = duration + 's';
+                            
+                            // Random delay
+                            petal.style.animationDelay = Math.random() * 0.5 + 's';
+                            
+                            document.body.appendChild(petal);
+                            
+                            // Remove petal after animation
+                            setTimeout(() => {
+                                if (petal.parentNode) {
+                                    petal.parentNode.removeChild(petal);
+                                }
+                            }, (duration + 1) * 1000);
+                        }, i * 100);
+                    }
+                }, wave * 800);
+            }
+        }
+
+        function createFloatingPetals(colors) {
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const petal = document.createElement('div');
+                    petal.className = 'petal petal-float';
+                    
+                    // Random position
+                    petal.style.left = Math.random() * 100 + '%';
+                    petal.style.top = Math.random() * 50 + 10 + '%';
+                    
+                    // Random color
+                    petal.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    // Random size
+                    const size = Math.random() * 3 + 3; // 3-6px
+                    petal.style.width = size + 'px';
+                    petal.style.height = size + 'px';
+                    petal.style.borderRadius = '50%';
+                    
+                    // Random animation duration
+                    const duration = Math.random() * 3 + 4; // 4-7 seconds
+                    petal.style.animationDuration = duration + 's';
+                    
+                    document.body.appendChild(petal);
+                    
+                    // Remove petal after animation
+                    setTimeout(() => {
+                        if (petal.parentNode) {
+                            petal.parentNode.removeChild(petal);
+                        }
+                    }, duration * 1000);
+                }, i * 200);
+            }
+        }
+
+
+        function scrollToHero() {
+            // Smooth scroll to hero section
+            const heroSection = document.querySelector('.hero');
+            heroSection.scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+
+            // Add enhanced highlight effect to the hero button after scroll
+            setTimeout(() => {
+                const heroButton = document.querySelector('.hero .btn-primary');
+                heroButton.classList.add('highlight');
+                
+                // Remove highlight after animation completes
+                setTimeout(() => {
+                    heroButton.classList.remove('highlight');
+                }, 6000); // Match the 6s animation duration
+            }, 800); // Wait for scroll to complete
+        }
+
+        function goToHomepage() {
+            // Reset test state
+            resetTest();
+            
+            // Smooth scroll to top of page
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+    </script>
+</body>
+</html>
